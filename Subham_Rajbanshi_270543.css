@@ -1,0 +1,335 @@
+/* Fonts are left at the browser defaults on purpose:
+   no font-family, font-size, font-weight or font-style is set anywhere. */
+
+/* ---------- Colours ---------- */
+:root {
+  --charcoal: #2a2d31;        /* page background */
+  --charcoal-deep: #212428;   /* nav bar, table header */
+  --charcoal-raise: #33373c;  /* section panels, hobby boxes */
+  --charcoal-hover: #3b4046;  /* hover state for boxes */
+  --line: #4a4f56;
+  --text: #e8e6e1;
+  --text-dim: #aeb2b8;
+  --accent: #8dbbd8;
+  --accent-soft: rgba(141, 187, 216, 0.14);
+
+  --navy: #0b1f6e;            /* name in the intro */
+  --paper: #e9e7e2;           /* light panel behind the navy name */
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--charcoal);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: #b9d6ea;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Lets the sticky nav stay put while you scroll the whole page */
+header {
+  display: contents;
+}
+
+/* ---------- Page title ---------- */
+header > div:first-child {
+  padding: 2.5rem 1.5rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+header > div:first-child h1 {
+  margin: 0;
+  color: var(--text);
+}
+
+/* ---------- Navigation ---------- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--charcoal-deep);
+  border-bottom: 1px solid var(--line);
+}
+
+nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0.85rem 1rem;
+  list-style: none;
+}
+
+nav hr {
+  display: none; /* the stray <hr> inside the list */
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.25rem 0.1rem;
+  color: var(--text-dim);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Intro (light panel so the navy name is readable) ---------- */
+#home {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  grid-template-areas:
+    "photo hello"
+    "photo name"
+    "photo bio";
+  column-gap: 1.75rem;
+  align-items: start;
+  max-width: 860px;
+  margin: 1.75rem auto;
+  padding: 1.75rem;
+  background: var(--paper);
+  border-radius: 6px;
+  color: #222;
+}
+
+#home h3 {
+  grid-area: hello;
+  margin: 0;
+  color: #444;
+}
+
+#home h2 {
+  grid-area: name;
+  margin: 0 0 0.6rem;
+  color: var(--navy);
+}
+
+#home img {
+  grid-area: photo;
+  width: 150px;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid #b9b6af;
+  object-fit: cover;
+}
+
+#home h4 {
+  grid-area: bio;
+  margin: 0;
+  max-width: 64ch;
+  color: #222;
+  line-height: 1.7;
+}
+
+/* ---------- Main content ---------- */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+#home,
+main > div,
+#Contact {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Section panels */
+#Short\ bio,
+#Qualifications,
+#Contact {
+  margin-bottom: 1.75rem;
+  padding: 1.75rem 1.75rem 1.5rem;
+  background: var(--charcoal-raise);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+main h2 {
+  margin: 0 0 0.75rem;
+}
+
+main p {
+  margin: 0;
+  max-width: 68ch;
+}
+
+/* ---------- Qualifications table ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  background: var(--charcoal);
+}
+
+th,
+td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border: 1px solid var(--line);
+}
+
+thead th {
+  background: var(--charcoal-deep);
+  color: var(--accent);
+}
+
+tbody tr {
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+tbody tr:hover {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* ---------- Hobbies: one box per hobby ---------- */
+#Interests {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+#Interests > h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* the four hobby boxes (everything in #Interests except Contact) */
+#Interests > div:not(#Contact) {
+  padding: 1.25rem 1.25rem 1.1rem;
+  background: var(--charcoal-raise);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#Interests > div:not(#Contact):hover {
+  background: var(--charcoal-hover);
+  border-color: var(--accent);
+}
+
+#Interests > div h3 {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+
+#Interests > div p {
+  color: var(--text-dim);
+}
+
+/* If Contact ends up inside #Interests, make it span the full width */
+#Interests > #Contact {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+/* ---------- Contact ---------- */
+#Contact p {
+  line-height: 2;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+#footer {
+  padding-top: 1.5rem;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+#footer h3 {
+  margin: 0 0 0.25rem;
+}
+
+#footer p {
+  margin: 0 auto;
+  color: var(--text-dim);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  #home {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "photo"
+      "hello"
+      "name"
+      "bio";
+    justify-items: center;
+    text-align: center;
+    margin: 1.25rem 1rem;
+  }
+
+  #home img {
+    margin-bottom: 1rem;
+  }
+
+  #Interests {
+    grid-template-columns: 1fr;
+  }
+
+  #Short\ bio,
+  #Qualifications,
+  #Contact {
+    padding: 1.25rem 1rem;
+  }
+
+  #Qualifications {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 520px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
